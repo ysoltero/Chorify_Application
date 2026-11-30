@@ -2,13 +2,14 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const db = require('./ProjectSourceCode/src/db');
-const validateRegistration = require('./validateRegistration');
+const validateRegistration = require('./ProjectSourceCode/validateRegistration');
 
 const app = express();
 
 // Middleware to parse JSON and URL-encoded form data
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static('views'));
 
 // GET / - Basic landing or health check route
 app.get('/', (req, res) => {
@@ -41,5 +42,88 @@ app.post('/register', async (req, res) => {
   }
 });
 
+// GET /tasks - Retrieve all chores
+app.get('/tasks', async (req, res) => {
+  try {
+    const tasks = await db.any(`
+      SELECT
+        id,
+        name,
+        assignee,
+        due_date AS "dueDate",
+        points,
+        status
+      FROM tasks
+      ORDER BY id DESC;
+    `);
+
+    res.status(200).json(tasks);
+  } catch (err) {
+    console.error('Error retrieving tasks:', err);
+    res.status(500).json({ error: 'Failed to retrieve tasks' });
+  }
+});
+
+// POST /tasks - Create a new chore
+app.post('/tasks', async (req, res) => {
+  const { name, assignee, dueDate, points } = req.body;
+
+  if (!name || !assignee || !dueDate || points === undefined) {
+    return res.status(400).json({ error: 'Please provide all required task fields' });
+  }
+
+  try {
+    const task = await db.one(`
+      INSERT INTO tasks (name, assignee, due_date, points)
+      VALUES ($1, $2, $3, $4)
+      RETURNING
+        id,
+        name,
+        assignee,
+        due_date AS "dueDate",
+        points,
+        status;
+    `, [name, assignee, dueDate, points]);
+
+    res.status(201).json(task);
+  } catch (err) {
+    console.error('Error creating task:', err);
+    res.status(500).json({ error: 'Failed to create task' });
+  }
+});
+
+// PATCH /tasks/:id - Update a chore's status
+app.patch('/tasks/:id', async (req, res) => {
+  const { id } = req.params;
+  const { status } = req.body;
+
+  if (!['todo', 'completed'].includes(status)) {
+    return res.status(400).json({ error: 'Invalid task status' });
+  }
+
+  try {
+    const task = await db.oneOrNone(`
+      UPDATE tasks
+      SET status = $1
+      WHERE id = $2
+      RETURNING
+        id,
+        name,
+        assignee,
+        due_date AS "dueDate",
+        points,
+        status;
+    `, [status, id]);
+
+    if (!task) {
+      return res.status(404).json({ error: 'Task not found' });
+    }
+
+    res.status(200).json(task);
+  } catch (err) {
+    console.error('Error updating task:', err);
+    res.status(500).json({ error: 'Failed to update task' });
+  }
+});
 // Export app for Mocha/Chai-HTTP testing (do NOT call app.listen here)
 module.exports = app;
