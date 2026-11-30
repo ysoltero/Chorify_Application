@@ -873,23 +873,40 @@ localStorage.setItem("tasks", JSON.stringify(savedTasks));
                 const checkbox = task.querySelector(".complete-checkbox");
 
                 checkbox.addEventListener("change", function () {
+    const badge = task.querySelector(".badge");
 
-                    const badge = task.querySelector(".badge");
+    // Get saved tasks
+    let savedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
-                    if (this.checked) {
-                        task.dataset.status = "completed";
+    // Find this task
+    const taskIndex = savedTasks.findIndex(savedTask =>
+        savedTask.name === task.querySelector("h5").textContent
+    );
 
-                        badge.textContent = "Completed";
-                        badge.className = "badge bg-success";
+    if (this.checked) {
+        task.dataset.status = "completed";
 
-                    } else {
-                        task.dataset.status = "todo";
+        badge.textContent = "Completed";
+        badge.className = "badge bg-success";
 
-                        badge.textContent = "To do";
-                        badge.className = "badge bg-warning text-dark";
-                    }
+        if (taskIndex !== -1) {
+            savedTasks[taskIndex].status = "completed";
+        }
 
-                });
+    } else {
+        task.dataset.status = "todo";
+
+        badge.textContent = "To do";
+        badge.className = "badge bg-warning text-dark";
+
+        if (taskIndex !== -1) {
+            savedTasks[taskIndex].status = "todo";
+        }
+    }
+
+    // Save the updated status
+    localStorage.setItem("tasks", JSON.stringify(savedTasks));
+});
 
                 /* Reset form */
                 this.reset();
@@ -955,23 +972,71 @@ savedTasks.forEach(taskData => {
                 </div>
 
                 <div class="col-md-2">
-                    <span class="badge bg-warning text-dark">
-                        To do
+                    <span class="badge ${
+                        taskData.status === "completed"
+                            ? "bg-success"
+                            : "bg-warning text-dark"
+                    }">
+                        ${
+                            taskData.status === "completed"
+                                ? "Completed"
+                                : "To do"
+                        }
                     </span>
                 </div>
 
                 <div class="col-md-1 text-end">
                     <input
-                        type="checkbox"
-                        class="form-check-input complete-checkbox"
-                    >
-                </div>
+        type="checkbox"
+        class="form-check-input complete-checkbox"
+        ${taskData.status === "completed" ? "checked" : ""}
+    >
+                    </div>
 
             </div>
         </div>
     `;
 
     document.getElementById("taskList").appendChild(task);
+    const checkbox = task.querySelector(".complete-checkbox");
+
+checkbox.addEventListener("change", function () {
+
+    const badge = task.querySelector(".badge");
+
+    let savedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    const taskIndex = savedTasks.findIndex(savedTask =>
+        savedTask.name === taskData.name
+    );
+
+    if (this.checked) {
+
+        task.dataset.status = "completed";
+
+        badge.textContent = "Completed";
+        badge.className = "badge bg-success";
+
+        if (taskIndex !== -1) {
+            savedTasks[taskIndex].status = "completed";
+        }
+
+    } else {
+
+        task.dataset.status = "todo";
+
+        badge.textContent = "To do";
+        badge.className = "badge bg-warning text-dark";
+
+        if (taskIndex !== -1) {
+            savedTasks[taskIndex].status = "todo";
+        }
+
+    }
+
+    localStorage.setItem("tasks", JSON.stringify(savedTasks));
+
+});
 });
 
 updateTaskCount();
