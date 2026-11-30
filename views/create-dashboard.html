@@ -838,7 +838,7 @@
 
         const date = document.createElement("p");
 
-        date.textContent = taskData.dueDate;
+        date.textContent = taskData.dueDate.split("T")[0];
 
         dateColumn.appendChild(dateLabel);
         dateColumn.appendChild(date);
