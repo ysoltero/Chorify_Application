@@ -10,6 +10,7 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('views'));
+app.use('/MilestoneSubmissions', express.static('MilestoneSubmissions'));
 
 // GET / - Basic landing or health check route
 app.get('/', (req, res) => {
@@ -125,5 +126,27 @@ app.patch('/tasks/:id', async (req, res) => {
     res.status(500).json({ error: 'Failed to update task' });
   }
 });
+// DELETE /tasks/:id - Delete a chore
+app.delete('/tasks/:id', async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const result = await db.result(
+      'DELETE FROM tasks WHERE id = $1',
+      [id]
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ error: 'Task not found' });
+    }
+
+    res.status(200).json({ message: 'Task deleted successfully' });
+
+  } catch (err) {
+    console.error('Error deleting task:', err);
+    res.status(500).json({ error: 'Failed to delete task' });
+  }
+});
+
 // Export app for Mocha/Chai-HTTP testing (do NOT call app.listen here)
 module.exports = app;
