@@ -158,4 +158,38 @@ router.patch('/chores/:id/uncomplete', async (req, res) => {
 });
 
 
+router.delete('/chores/:id', async (req, res) => {
+  const id = Number(req.params.id);
+  const username = req.authUser;
+
+  if (!username) {
+    return res.status(401).json({message: 'Please log in'});
+  }
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({message: 'Invalid chore ID'});
+  }
+
+  try {
+    const result = await db.result(
+      `DELETE FROM chores
+       WHERE id = $1 AND household_id IN (
+         SELECT household_id FROM households
+         WHERE created_by = $2
+       )`,
+      [id, username]
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ error: 'Chore not found or deletion not permitted' });
+    }
+
+    res.status(200).json({ message: 'Chore deleted successfully' });
+
+  } catch (err) {
+    console.error('Error deleting task:', err);
+    res.status(500).json({ error: 'Failed to delete chore' });
+  }
+});
+
 module.exports = router;

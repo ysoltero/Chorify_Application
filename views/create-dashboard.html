@@ -631,6 +631,7 @@
     let tasks = [];
     let dashboardUsername = "";
     let householdId = null;
+    let householdCreator = "";
 
     // Current selected tab
     let currentFilter = "all";
@@ -906,7 +907,7 @@ deleteButton.addEventListener("click", async function () {
         deleteButton.disabled = true;
         deleteButton.textContent = "Deleting...";
 
-        const response = await fetch(`/tasks/${taskData.id}`, {
+        const response = await fetch(`/chores/${taskData.id}`, {
             method: "DELETE"
         });
 
@@ -937,7 +938,9 @@ deleteButton.addEventListener("click", async function () {
 
 });
 
-// Delete button pending backend integration.
+if (dashboardUsername === householdCreator) {
+            checkboxColumn.appendChild(deleteButton);
+        }
 
 
         // Put everything together
@@ -1223,6 +1226,7 @@ async function loadTaskAssignees() {
         }
 
         householdId = household.household_id;
+        householdCreator = household.created_by;
         document.getElementById('householdName').textContent = household.household_name;
         document.querySelector('.profile-circle').textContent =
             household.household_name.charAt(0).toUpperCase();

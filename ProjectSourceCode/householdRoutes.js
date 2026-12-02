@@ -56,7 +56,7 @@ router.post('/logout', (req, res) => {
 router.use(async (req, res, next) => {
     if (process.env.NODE_ENV === 'test') return next();
     if (['/register','/login','/logout','/session','/welcome'].includes(req.path)) return next();
-    if (!req.path.startsWith('/households') && !['/my-chores','/assigned-chores','/chores'].includes(req.path) && !/^\/chores\/\d+\/(complete|uncomplete)$/.test(req.path)) return next();
+    if (!req.path.startsWith('/households') && !['/my-chores','/assigned-chores','/chores'].includes(req.path) && !/^\/chores\/\d+(?:\/(complete|uncomplete))?$/.test(req.path)) return next();
     const username = readSession(req);
     if (!username) return res.status(401).json({message:'Please log in'});
     req.authUser = username;
