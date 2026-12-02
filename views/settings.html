@@ -107,8 +107,8 @@
                         <button class="btn btn-outline-secondary btn-sm">
                             Change household
                         </button>
-<!--sign out but now leads to login.html be careful because you cannot get back in lol-->
-                        <a class="btn btn-outline-secondary btn-sm" href="login.html">
+
+                        <a class="btn btn-outline-secondary btn-sm" href="login.html" id="signOutButton">
                             Sign out
                         </a>
                     </div>
@@ -119,6 +119,29 @@
         
     <!-- Bootstrap JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+document.getElementById("signOutButton").addEventListener("click", async function(event) {
+    event.preventDefault();
+
+    try {
+        const response = await fetch("/logout", {
+            method: "POST"
+        });
+
+        if (!response.ok) {
+            throw new Error("Logout failed");
+        }
+
+        localStorage.removeItem("chorifyHouseholdId");
+        window.location.href = "/login.html";
+    } catch (err) {
+        console.error(err);
+        alert("Unable to sign out. Please try again.");
+    }
+});
+</script>
 
 </body>
 </html>
