@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scoreboard | Chorify</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .app-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .app-sidebar.offcanvas {
+            position: relative;
+            inset: auto;
+            z-index: auto;
+            width: 0;
+            max-width: 80vw;
+            height: auto;
+            flex: 0 0 0;
+            visibility: visible;
+            transform: none;
+            overflow: hidden;
+            background-color: var(--bs-body-bg);
+            transition: width 0.2s ease-in-out, flex-basis 0.2s ease-in-out;
+        }
+
+        .app-sidebar.offcanvas.show {
+            width: 280px;
+            flex-basis: 280px;
+            border-right: 1px solid var(--bs-border-color);
+        }
+
+        .app-sidebar .offcanvas-body {
+            min-width: 280px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar menu -->
+        <div class="offcanvas offcanvas-start app-sidebar" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel" data-bs-backdrop="false" data-bs-scroll="true">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="navbarNavLabel">Main Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="create-dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="household.html">Household</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="myChores.html">My Chores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="myPoints.html">My Points</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="scoreboard.html">Scoreboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="myProfile.html">My Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="settings.html">Settings</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="app-main">
+            <!-- Top navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">Chorify</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Open navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarLinks">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item"><a class="nav-link active" href="create-dashboard.html">Create (+)</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="household.html">My Household</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="myChores.html">My Chores</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="myPoints.html">My Points</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="scoreboard.html" aria-current="page">Scoreboard</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="myProfile.html">My Profile</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="settings.html">Settings</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page content -->
+            <div class="container mt-4" style="max-width: 700px;">
+                <h2 class="mb-3">Chore Scoreboard</h2>
+
+                <div id="error" class="alert alert-danger d-none"></div>
+
+                <div class="card shadow-sm">
+                    <div class="card-body p-0">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th scope="col">Rank</th>
+                                    <th scope="col">Resident</th>
+                                    <th scope="col" class="text-end">Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scoreboard-body">
+                                <tr><td colspan="3" class="text-center text-muted">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Scoreboard logic -->
+    <script>
+        // Bootstrap row colors for the top 3
+        const rowClasses = ['table-warning', 'table-secondary', 'table-info'];
+
+        function makeCell(text, className) {
+            const td = document.createElement('td');
+            td.textContent = text;
+            if (className) td.className = className;
+            return td;
+        }
+
+        async function loadScoreboard() {
+            const body = document.getElementById('scoreboard-body');
+            const errorBox = document.getElementById('error');
+
+            try {
+                const session = await fetch('/session');
+
+                if (!session.ok) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                const householdId = Number(
+                    localStorage.getItem('chorifyHouseholdId')
+                );
+
+                if (!householdId) {
+                    window.location.href = '/household.html';
+                    return;
+                }
+
+                const res = await fetch(
+                    `/households/${householdId}/scoreboard`
+                );
+                if (!res.ok) throw new Error('Request failed: ' + res.status);
+                const residents = await res.json();
+
+                body.innerHTML = '';
+
+                if (residents.length === 0) {
+                    body.innerHTML =
+                        '<tr><td colspan="3" class="text-center text-muted">No residents yet.</td></tr>';
+                    return;
+                }
+
+                residents.forEach((r, i) => {
+                    const tr = document.createElement('tr');
+                    if (i < 3) tr.className = rowClasses[i] + ' fw-bold';
+                    tr.appendChild(makeCell('#' + r.rank));
+                    tr.appendChild(makeCell(r.name));
+                    tr.appendChild(makeCell(r.points, 'text-end'));
+                    body.appendChild(tr);
+                });
+            } catch (err) {
+                console.error(err);
+                body.innerHTML = '';
+                errorBox.textContent = 'Could not load the scoreboard. Please try again.';
+                errorBox.classList.remove('d-none');
+            }
+        }
+
+        loadScoreboard();
+    </script>
+</body>
+</html>

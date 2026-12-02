@@ -71,7 +71,7 @@ router.use(async (req, res, next) => {
     if (/^\/chores\/\d+\/(complete|uncomplete)$/.test(req.path) && req.body.username !== username) return res.status(403).json({message:'Not authorized'});
     if (/^\/households\/\d+\/leave$/.test(req.path) && req.body.username !== username) return res.status(403).json({message:'Not authorized'});
     try {
-        const match = req.path.match(/^\/households\/(\d+)\/(members(?:\/[^/]+)?|leave|chores)$/);
+        const match = req.path.match(/^\/households\/(\d+)\/(members(?:\/[^/]+)?|leave|chores|scoreboard)$/);
         const householdId = match ? Number(match[1]) : req.path === '/assigned-chores' ? Number(req.body.household_id) : null;
         if (householdId !== null) {
             const member = await db.oneOrNone('SELECT 1 FROM household_members WHERE household_id=$1 AND username=$2', [householdId, username]);

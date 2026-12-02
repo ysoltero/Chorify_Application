@@ -3,8 +3,14 @@ const db = require('./src/db');
 
 const router = express.Router();
 
-router.get('/scoreboard', async (req, res) => {
-    const householdId = Number(req.query.household_id);
+function rankResidents(residents) {
+  return [...residents]
+    .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
+    .map((r, i) => ({ ...r, rank: i + 1 }));
+}
+
+router.get('/households/:id/scoreboard', async (req, res) => {
+    const householdId = Number(req.params.id);
 
     if (!Number.isInteger(householdId) || householdId <= 0) {
         return res.status(400).json({message: 'Valid household ID required'});
@@ -25,13 +31,7 @@ router.get('/scoreboard', async (req, res) => {
             [householdId]
         );
 
-        residents.sort((a, b) => b.points - a.points);
-
-        residents.forEach((person, index) => {
-            person.rank = index + 1;
-        });
-
-        res.render('pages/scoreboard', {residents, layout: false});
+        res.json(rankResidents(residents));
     } catch (err) {
         console.error(err);
         res.status(500).json({message: 'Failed to load scoreboard'});
