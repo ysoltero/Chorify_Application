@@ -3,6 +3,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const db = require('./ProjectSourceCode/src/db');
 const validateRegistration = require('./ProjectSourceCode/validateRegistration');
+const { rankResidents } = require('./ProjectSourceCode/scoreboard');
 
 const app = express();
 
@@ -145,6 +146,23 @@ app.delete('/tasks/:id', async (req, res) => {
   } catch (err) {
     console.error('Error deleting task:', err);
     res.status(500).json({ error: 'Failed to delete task' });
+  }
+});
+
+// GET /api/scoreboard - Total points from completed chores, highest first
+app.get('/api/scoreboard', async (req, res) => {
+  try {
+    const rows = await db.any(`
+      SELECT
+        assignee AS name,
+        COALESCE(SUM(points) FILTER (WHERE status = 'completed'), 0)::int AS points
+      FROM tasks
+      GROUP BY assignee;
+    `);
+    res.status(200).json(rankResidents(rows));
+  } catch (err) {
+    console.error('Error retrieving scoreboard:', err);
+    res.status(500).json({ error: 'Failed to retrieve scoreboard' });
   }
 });
 

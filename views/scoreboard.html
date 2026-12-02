@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chore Scoreboard</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5" style="max-width: 600px;">
+    <h1 class="text-center mb-4">Chore Scoreboard</h1>
+
+    <div id="error" class="alert alert-danger d-none"></div>
+
+    <table class="table table-hover bg-white shadow-sm align-middle">
+      <thead class="table-primary">
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col">Resident</th>
+          <th scope="col" class="text-end">Points</th>
+        </tr>
+      </thead>
+      <tbody id="scoreboard-body">
+        <tr><td colspan="3" class="text-center text-muted">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Bootstrap row colors for the top 3
+    const rowClasses = ['table-warning', 'table-secondary', 'table-info'];
+
+    function makeCell(text, className) {
+      const td = document.createElement('td');
+      td.textContent = text;           // textContent avoids HTML injection
+      if (className) td.className = className;
+      return td;
+    }
+
+    async function loadScoreboard() {
+      const body = document.getElementById('scoreboard-body');
+      const errorBox = document.getElementById('error');
+
+      try {
+        const res = await fetch('/api/scoreboard');
+        if (!res.ok) throw new Error('Request failed: ' + res.status);
+        const residents = await res.json();
+
+        body.innerHTML = '';
+
+        if (residents.length === 0) {
+          body.innerHTML =
+            '<tr><td colspan="3" class="text-center text-muted">No residents yet.</td></tr>';
+          return;
+        }
+
+        residents.forEach((r, i) => {
+          const tr = document.createElement('tr');
+          if (i < 3) tr.className = rowClasses[i] + ' fw-bold';
+          tr.appendChild(makeCell('#' + r.rank));
+          tr.appendChild(makeCell(r.name));
+          tr.appendChild(makeCell(r.points, 'text-end'));
+          body.appendChild(tr);
+        });
+      } catch (err) {
+        console.error(err);
+        body.innerHTML = '';
+        errorBox.textContent = 'Could not load the scoreboard. Please try again.';
+        errorBox.classList.remove('d-none');
+      }
+    }
+
+    loadScoreboard();
+  </script>
+</body>
+</html>
