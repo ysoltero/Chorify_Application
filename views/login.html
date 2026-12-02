@@ -1,71 +1,161 @@
-<link rel="stylesheet" href="/css/login.css">
 
-<header>
-    <div class="logo">Chorify</div>
+<!DOCTYPE html>
+<html lang="en">
 
-    <nav>
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/login">Login</a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Chorify</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #c0d5ff;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            max-width: 450px;
+            margin: 80px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="/">
+                Chorify
+            </a>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/about">About</a>
+                <a class="nav-link active" href="/login">Login</a>
+            </div>
+
+        </div>
     </nav>
-</header>
 
-<main class="main-container">
 
-    <div class="login-container">
+    <!-- Login Form -->
+    <div class="container">
 
-        <h1>Log in to Chorify</h1>
+        <div class="login-container">
 
-        <form action="/login" method="POST">
+            <div class="card shadow-sm">
 
-            <div class="form-group">
-                <label for="username">
-                    Email address or username
-                </label>
+                <div class="card-body p-4">
 
-                <input
-                    type="text"
-                    id="username"
-                    name="username"
-                    required
-                >
+                    <h2 class="text-center mb-3">
+                        Log in to Chorify
+                    </h2>
+
+                    <p class="text-secondary text-center mb-4">
+                        Welcome back! Log in to manage your household chores.
+                    </p>
+
+                    <form action="/login" method="POST">
+
+                        <!-- Username -->
+                        <div class="mb-3">
+
+                            <label for="username" class="form-label">
+                                Email address or username
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="username"
+                                name="username"
+                                placeholder="Enter your username"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Password -->
+                        <div class="mb-3">
+
+                            <label for="password" class="form-label">
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Login Options -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+
+                            <div class="form-check">
+
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input"
+                                    id="remember"
+                                    name="remember"
+                                >
+
+                                <label class="form-check-label" for="remember">
+                                    Remember me
+                                </label>
+
+                            </div>
+
+                            <a href="/forgot-password" class="text-decoration-none">
+                                Forgot password?
+                            </a>
+
+                        </div>
+
+
+                        <!-- Login Button -->
+                        <button type="submit" class="btn btn-dark w-100">
+                            Log in
+                        </button>
+
+                    </form>
+
+
+                    <!-- Create Account -->
+                    <div class="text-center mt-4">
+
+                        <p class="mb-0">
+                            New to Chorify?
+
+                            <a href="/register" class="text-decoration-none">
+                                Create an account
+                            </a>
+                        </p>
+
+                    </div>
+
+                </div>
             </div>
 
-            <div class="form-group">
-                <label for="password">Password</label>
-
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    required
-                >
-            </div>
-
-            <div class="login-options">
-
-                <label class="remember-me">
-                    <input type="checkbox" name="remember">
-                    Remember me
-                </label>
-
-                <a href="/forgot-password">
-                    Forgot password?
-                </a>
-
-            </div>
-
-            <button type="submit" class="login-button">
-                Log in
-            </button>
-
-        </form>
-
-        <div class="create-account">
-            New to Chorify?
-            <a href="/register">Create an account</a>
         </div>
 
     </div>
 
-</main>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
