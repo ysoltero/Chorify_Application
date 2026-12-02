@@ -700,6 +700,7 @@ let currentFilter = "all";
         messageArea.textContent = "";
     }
     // Get the username of the person currently logged in
+// Get the username of the person currently logged in
 async function loadCurrentUser() {
 
     try {
@@ -715,6 +716,23 @@ async function loadCurrentUser() {
         currentUsername = user.username;
 
         console.log("Logged-in user:", currentUsername);
+
+        // Add the logged-in user to the Assign To dropdown
+        const assigneeSelect = document.getElementById("taskAssignee");
+
+        const existingOption = Array.from(assigneeSelect.options)
+            .find(option => option.value === currentUsername);
+
+        if (!existingOption) {
+
+            const userOption = document.createElement("option");
+
+            userOption.value = currentUsername;
+            userOption.textContent = currentUsername;
+
+            assigneeSelect.appendChild(userOption);
+
+        }
 
     } catch (error) {
 
