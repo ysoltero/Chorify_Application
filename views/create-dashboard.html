@@ -660,11 +660,14 @@
 
 <script>
 
-    // Store tasks loaded from PostgreSQL
-    let tasks = [];
+   // Store tasks loaded from PostgreSQL
+let tasks = [];
 
-    // Current selected tab
-    let currentFilter = "all";
+// Store the username of the person currently logged in
+let currentUsername = null;
+
+// Current selected tab
+let currentFilter = "all";
 
 
     // HTML elements
@@ -696,6 +699,32 @@
     function clearMessage() {
         messageArea.textContent = "";
     }
+    // Get the username of the person currently logged in
+async function loadCurrentUser() {
+
+    try {
+
+        const response = await fetch("/current-user");
+
+        if (!response.ok) {
+            throw new Error("Could not get current user.");
+        }
+
+        const user = await response.json();
+
+        currentUsername = user.username;
+
+        console.log("Logged-in user:", currentUsername);
+
+    } catch (error) {
+
+        console.error("Error getting current user:", error);
+
+        showMessage("Unable to determine the logged-in user.");
+
+    }
+
+}
 
 
     // Change which tab looks active
@@ -742,12 +771,15 @@
 
             else if (currentFilter === "my") {
                 card.style.display =
-                    task.assignee === "Username" ? "block" : "none";
+                    task.assignee === currentUsername ? "block" : "none";
             }
 
             else if (currentFilter === "completed") {
                 card.style.display =
-                    task.status === "completed" ? "block" : "none";
+                    task.assignee === currentUsername &&
+                    task.status === "completed"
+                        ? "block"
+                        : "none";
             }
 
         });
@@ -1213,7 +1245,16 @@ checkboxColumn.appendChild(deleteButton);
 
 
     // Load database tasks when the page opens
-    loadTasks();
+    // Load the logged-in user first, then load tasks
+    async function initializeDashboard() {
+
+        await loadCurrentUser();
+
+        await loadTasks();
+
+    }
+
+    initializeDashboard();
 
 </script>
 
