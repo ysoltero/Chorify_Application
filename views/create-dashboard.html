@@ -5,34 +5,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Chore Dashboard | Chorify</title>
 
     <!-- Bootstrap CSS -->
-     <!--sidebar menu, sandwhich on top right, menu opens from the left-->
-     <!--when in "mobile view" nav is presented as a sandwhich, in desktop view it's straight across-->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
     <style>
         body {
-        background-color: #c0d5ff;
+            background-color: #c0d5ff;
         }
+
+        /* Kangaroo mascot */
         .kangaroo {
-        width: 200px;
-        animation: bounce 2s ease-in-out infinite;
-        position: fixed;
-        top: 90px;
-        right: 20px;
-        z-index: 1000;
-    }
+            width: 160px;
+            animation: bounce 2s ease-in-out infinite;
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            z-index: 1000;
+        }
 
         @keyframes bounce {
             0%, 100% {
                 transform: translateY(0);
             }
+
             50% {
                 transform: translateY(-10px);
             }
         }
 
+        /* Main layout */
         .app-layout {
             display: flex;
             min-height: 100vh;
@@ -43,6 +50,7 @@
             min-width: 0;
         }
 
+        /* Sidebar */
         .app-sidebar.offcanvas {
             position: relative;
             inset: auto;
@@ -55,7 +63,9 @@
             transform: none;
             overflow: hidden;
             background-color: var(--bs-body-bg);
-            transition: width 0.2s ease-in-out, flex-basis 0.2s ease-in-out;
+            transition:
+                width 0.2s ease-in-out,
+                flex-basis 0.2s ease-in-out;
         }
 
         .app-sidebar.offcanvas.show {
@@ -67,329 +77,1133 @@
         .app-sidebar .offcanvas-body {
             min-width: 280px;
         }
+
+        /* Dashboard header */
+        .dashboard-header {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .dashboard-header h2 {
+            margin-bottom: 5px;
+        }
+
+        .dashboard-header p {
+            margin-bottom: 0;
+            color: #6c757d;
+        }
+
+        /* Household card */
+        .household-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+        }
+
+        .household-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #dce7ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #3d5a99;
+        }
+
+        .profile-info h5 {
+            margin: 0;
+        }
+
+        .profile-info p {
+            margin: 2px 0 0;
+            color: #6c757d;
+        }
+
+        /* Tasks section */
+        .tasks-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .tasks-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .tasks-header h3 {
+            margin: 0;
+        }
+
+        /* Task tabs */
+        .task-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Task cards */
+        .task-card {
+            border: none;
+            border-radius: 12px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .kangaroo {
+                width: 100px;
+                top: 75px;
+                right: 10px;
+            }
+
+            .household-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .tasks-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
     </style>
 </head>
+
 <body>
-    
-    <div class="app-layout">
-        <div class="offcanvas offcanvas-start app-sidebar" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel" data-bs-backdrop="false" data-bs-scroll="true">
-            <div class="offcanvas-header">
-                <h5 class="offcanvas-title" id="navbarNavLabel">Main Menu</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-            </div>
-            <div class="offcanvas-body">
-                <ul class="navbar-nav">
-                <li class = "nav-item">
-                    <a class="nav-link" href="create-dashboard.html">Dashboard</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="household.html">Household</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="myChores.html">My Chores</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="myPoints.html">My Points</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="myProfile.html">My Profile</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="settings.html">Settings</a>
-                </li>
-                </ul>
-            </div>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <div
+        class="offcanvas offcanvas-start app-sidebar"
+        tabindex="-1"
+        id="navbarNav"
+        aria-labelledby="navbarNavLabel"
+        data-bs-backdrop="false"
+        data-bs-scroll="true"
+    >
+
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="navbarNavLabel">
+                Main Menu
+            </h5>
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close"
+            ></button>
         </div>
 
-        <div class="app-main">
-            <nav class="navbar navbar-expand-lg navbar-light bg-light">
-                <div class="container-fluid">
-                    <a class="navbar-brand" href="#">Chorify</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Open navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-<!--navigation menu buttons-->
-                    <div class="collapse navbar-collapse" id="navbarLinks">
-                        <ul class="navbar-nav ms-auto">
-                            <li class="nav-item"><a class="nav-link active" href="create-dashboard.html" aria-current="page">Create (+)</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="household.html">My Household</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="myChores.html">My Chores</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="myPoints.html">My Points</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="myProfile.html">My Profile</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="settings.html">Settings</a></li>
-                        </ul>
-                    </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="create-dashboard.html">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="household.html">
+                        Household
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="myChores.html">
+                        My Chores
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="myPoints.html">
+                        My Points
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="myProfile.html">
+                        My Profile
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="settings.html">
+                        Settings
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+
+
+    <!-- Main content -->
+    <div class="app-main">
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+
+            <div class="container-fluid">
+
+                <a class="navbar-brand fw-bold" href="#">
+                    Chorify
+                </a>
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-label="Open navigation"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarLinks">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a
+                                class="nav-link active"
+                                href="create-dashboard.html"
+                            >
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="household.html">
+                                My Household
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="myChores.html">
+                                My Chores
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="myPoints.html">
+                                My Points
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="myProfile.html">
+                                My Profile
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                Settings
+                            </a>
+                        </li>
+
+                    </ul>
+
                 </div>
-            </nav>
+            </div>
+        </nav>
 
-<!--more chore & household configuration-->
-    <div class="container mt-4">
 
-        
-        <h2 class="mb-3">Dashboard</h2>
+        <!-- Dashboard -->
+        <div class="container mt-4 mb-5">
 
-        <div class="card shadow-sm mb-3">
-            <div class="card-body">
+            <!-- Dashboard heading -->
+            <div class="dashboard-header">
+                <h2>Dashboard</h2>
 
-                <h4 class="fw-bold">Chorify</h4>
+                <p>
+                    Keep track of household chores and earn points together.
+                </p>
+            </div>
 
-                <div>
-                    <div>
-                        <p class="mb-0">Username</p>
-                        <p class="mb-0">Household</p>
+
+            <!-- Household information -->
+            <div class="household-card">
+
+                <div class="household-info">
+
+                    <div class="profile-info">
+
+                        <div class="profile-circle">
+                            D
+                        </div>
+
+                        <div>
+                            <h5>The Doe's</h5>
+                            <p>My Household</p>
+                        </div>
+
                     </div>
 
                     <div>
-                        <button class="btn btn-outline-secondary btn-sm">
-                            Change household
-                        </button>
-<!--sign out but now leads to login.html be careful because you cannot get back in lol-->
-                        <a class="btn btn-outline-secondary btn-sm" href="login.html">
+
+                        <a
+                            href="household.html"
+                            class="btn btn-outline-secondary btn-sm"
+                        >
+                            View Household
+                        </a>
+
+                        <a
+                            href="login.html"
+                            class="btn btn-outline-secondary btn-sm"
+                        >
                             Sign out
                         </a>
+
                     </div>
+
+                </div>
+            </div>
+
+
+            <!-- Tasks -->
+            <div class="tasks-section">
+
+                <div class="tasks-header">
+
+                    <div>
+                        <h3>Tasks</h3>
+
+                        <small class="text-muted">
+                            Manage your household chores
+                        </small>
+                    </div>
+
+                    <button
+                        class="btn btn-dark"
+                        data-bs-toggle="modal"
+                        data-bs-target="#createTaskModal"
+                    >
+                        + Create task
+                    </button>
+
                 </div>
 
+
+                <!-- Task tabs -->
+                <div class="task-tabs">
+
+                    <button id="allTasksBtn" class="btn btn-dark">
+                        All tasks
+                    </button>
+
+                    <button
+                        id="myTasksBtn"
+                        class="btn btn-outline-secondary"
+                    >
+                        My tasks
+                    </button>
+
+                    <button
+                        id="completedBtn"
+                        class="btn btn-outline-secondary"
+                    >
+                        Completed
+                    </button>
+
+                </div>
+
+
+                <!-- Task count -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h5 class="mb-0">
+                        Your tasks
+                    </h5>
+
+                    <span class="text-muted">
+                        <span id="taskCount">0</span> tasks
+                    </span>
+
+                </div>
+
+
+                <!-- Error and loading messages -->
+                <div id="messageArea"></div>
+
+
+                <!-- Tasks are added here -->
+                <div id="taskList"></div>
+
             </div>
+
         </div>
 
-     
-<div class="mt-4">
-
-    <h2>Tasks</h2>
-
-    <button
-    class="btn btn-outline-dark w-100 mb-3"
-    data-bs-toggle="modal"
-    data-bs-target="#createTaskModal"
-    >
-    + Create task
-    </button>
-
-    <!-- Task tabs -->
-    <div class="d-flex gap-2 mb-3">
-        <button id="allTasksBtn" class="btn btn-dark">All tasks</button>
-        <button id="myTasksBtn" class="btn btn-outline-secondary">My tasks</button>
-        <button id="completedBtn" class="btn btn-outline-secondary">Completed</button>
     </div>
 
-    <!-- Search -->
-    <input
-        type="text"
-        class="form-control mb-2"
-        placeholder="Search tasks..."
-    >
-
-    <!-- Filters -->
-    <select class="form-select mb-2">
-        <option>Status: All</option>
-        <option>To do</option>
-        <option>In progress</option>
-        <option>Done</option>
-    </select>
-
-    <select class="form-select mb-2">
-        <option>Assignee: Anyone</option>
-    </select>
-
-    <select class="form-select mb-2">
-        <option>Sort: Due date</option>
-        <option>Sort: Points</option>
-        <option>Sort: Task name</option>
-    </select>
-
- 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="mb-0">Tasks</h4>
-        <span class="text-muted">1 task</span>
-    </div>
- 
-   <div id="taskList">
-   </div>
-    <img src="../MilestoneSubmissions/wireframes/Mascot.png" class="kangaroo" alt="Chorify mascot">
-<!--Java Script that -->
-<script>
-    const allTasksBtn = document.getElementById("allTasksBtn");
-    const myTasksBtn = document.getElementById("myTasksBtn");
-    const completedBtn = document.getElementById("completedBtn");
-    const tasks = document.querySelectorAll(".task-card");
-function setActiveButton(activeButton) {
-    const buttons = [allTasksBtn, myTasksBtn, completedBtn];
-
-    buttons.forEach(button => {
-        button.classList.remove("btn-dark");
-        button.classList.add("btn-outline-secondary");
-    });
-
-    activeButton.classList.remove("btn-outline-secondary");
-    activeButton.classList.add("btn-dark");
-}
-
-allTasksBtn.addEventListener("click", function () {
-    document.querySelectorAll(".task-card").forEach(task => {
-        task.style.display = "block";
-    });
-
-    setActiveButton(allTasksBtn);
-});
-
-myTasksBtn.addEventListener("click", function () {
-    document.querySelectorAll(".task-card").forEach(task => {
-        task.style.display =
-            task.dataset.assignee === "Username" ? "block" : "none";
-    });
-
-    setActiveButton(myTasksBtn);
-});
-
-completedBtn.addEventListener("click", function () {
-    document.querySelectorAll(".task-card").forEach(task => {
-        task.style.display =
-            task.querySelector(".complete-checkbox").checked ? "block" : "none";
-    });
-
-    setActiveButton(completedBtn);
-});
-
-const checkboxes = document.querySelectorAll(".complete-checkbox");
-
-checkboxes.forEach(checkbox => {
-    checkbox.addEventListener("change", function () {
-
-        const task = this.closest(".task-card");
-
-        if (this.checked) {
-            task.dataset.status = "completed";
-        } else {
-            task.dataset.status = "todo";
-        }
-
-        if (completedBtn.classList.contains("btn-dark")) {
-            task.style.display = this.checked ? "block" : "none";
-        }
-    });
-});
-//adds task name and assigne
-document.addEventListener("DOMContentLoaded", function() {
-    document.getElementById("createTaskForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const name = document.getElementById("taskName").value;
-    const assignee = document.getElementById("taskAssignee").value;
-    const dueDate = document.getElementById("taskDueDate").value;
-    const points = document.getElementById("taskPoints").value;
-
-    const task = document.createElement("div");
-    task.className = "card mb-3 shadow-sm task-card";
-    task.dataset.assignee = assignee;
-    task.dataset.status = "todo";
-
- task.innerHTML = `
-    <div class="card-body">
-        <div class="row align-items-center">
-            <div class="col-md-5">
-                <h5>${name}</h5>
-                <small>Assigned to: ${assignee}</small>
-            </div>
-
-            <div class="col-md-2">
-                <small class="text-muted">Due</small>
-                <p>${dueDate}</p>
-            </div>
-
-            <div class="col-md-2">
-                <small class="text-muted">Points</small>
-                <p>${points} points</p>
-            </div>
-
-            <div class="col-md-2">
-                <span class="badge bg-warning text-dark">To do</span>
-            </div>
-
-            <div class="col-md-1 text-end">
-                <input type="checkbox" class="form-check-input complete-checkbox">
-            </div>
-        </div>
-    </div>
-`;
-
-    document.getElementById("taskList").appendChild(task);
-    const checkbox = task.querySelector(".complete-checkbox");
-
-    checkbox.addEventListener("change", function () {
-        if (this.checked) {
-            task.dataset.status = "completed";
-        } else {
-            task.dataset.status = "todo";
-        }
-    });
-        
+</div>
 
 
-    this.reset();
-    bootstrap.Modal.getInstance(document.getElementById("createTaskModal")).hide();
-});
-});
+<!-- Kangaroo mascot -->
+<img
+    src="/MilestoneSubmissions/wireframes/Mascot.png"
+    class="kangaroo"
+    alt="Chorify mascot"
+>
 
-</script>
-<!-- Create Task Popup -->
-<div class="modal fade" id="createTaskModal" tabindex="-1" aria-labelledby="createTaskLabel" aria-hidden="true">
+
+<!-- Create Task Modal -->
+<div
+    class="modal fade"
+    id="createTaskModal"
+    tabindex="-1"
+    aria-labelledby="createTaskLabel"
+    aria-hidden="true"
+>
+
     <div class="modal-dialog">
+
         <div class="modal-content">
 
             <div class="modal-header">
-                <h5 class="modal-title" id="createTaskLabel">Create a Task</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                <h5 class="modal-title" id="createTaskLabel">
+                    Create a Task
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+
             </div>
+
 
             <div class="modal-body">
 
                 <form id="createTaskForm">
 
+                    <!-- Task name -->
                     <div class="mb-3">
-                        <label class="form-label">Task Name</label>
-                        <input type="text" id="taskName" class="form-control" placeholder="Enter task name" required>
+
+                        <label for="taskName" class="form-label">
+                            Task Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="taskName"
+                            class="form-control"
+                            placeholder="Enter task name"
+                            required
+                        >
+
                     </div>
 
+
+                    <!-- Description -->
                     <div class="mb-3">
-                        <label class="form-label">Description</label>
-                        <textarea id="taskDescription" class="form-control" rows="3" placeholder="Describe the task"></textarea>
+
+                        <label for="taskDescription" class="form-label">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="taskDescription"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Describe the task"
+                        ></textarea>
+
                     </div>
 
+
+                    <!-- Assignee -->
                     <div class="mb-3">
-                        <label class="form-label">Assign To</label>
-                        <select id="taskAssignee" class="form-select" required>
-                            <option value="">Select a household member</option>
-                            <option>Username</option>
-                            <option>Alex</option>
+
+                        <label for="taskAssignee" class="form-label">
+                            Assign To
+                        </label>
+
+                        <select
+                            id="taskAssignee"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="">
+                                Select a household member
+                            </option>
+
+                            <option value="Username">
+                                Username
+                            </option>
+
+                            <option value="Alex">
+                                Alex
+                            </option>
+
                         </select>
+
                     </div>
 
+
+                    <!-- Due date -->
                     <div class="mb-3">
-                        <label class="form-label">Due Date</label>
-                        <input type="date" id="taskDueDate" class="form-control" required>
+
+                        <label for="taskDueDate" class="form-label">
+                            Due Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="taskDueDate"
+                            class="form-control"
+                            required
+                        >
+
                     </div>
 
+
+                    <!-- Points -->
                     <div class="mb-3">
-                        <label class="form-label">Reward Points</label>
-                        <input type="number" id="taskPoints" class="form-control" min="1" placeholder="Enter points" required>
+
+                        <label for="taskPoints" class="form-label">
+                            Reward Points
+                        </label>
+
+                        <input
+                            type="number"
+                            id="taskPoints"
+                            class="form-control"
+                            min="1"
+                            placeholder="Enter points"
+                            required
+                        >
+
                     </div>
 
                 </form>
 
             </div>
 
+
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" form="createTaskForm" class="btn btn-dark">Create Task</button>
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    form="createTaskForm"
+                    class="btn btn-dark"
+                    id="createTaskBtn"
+                >
+                    Create Task
+                </button>
+
             </div>
 
         </div>
+
     </div>
+
 </div>
 
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+    // Store tasks loaded from PostgreSQL
+    let tasks = [];
+
+    // Current selected tab
+    let currentFilter = "all";
+
+
+    // HTML elements
+    const taskList = document.getElementById("taskList");
+    const taskCount = document.getElementById("taskCount");
+    const messageArea = document.getElementById("messageArea");
+
+    const allTasksBtn = document.getElementById("allTasksBtn");
+    const myTasksBtn = document.getElementById("myTasksBtn");
+    const completedBtn = document.getElementById("completedBtn");
+
+
+    // Display messages
+    function showMessage(message, type = "danger") {
+
+        messageArea.textContent = "";
+
+        const alert = document.createElement("div");
+
+        alert.className = `alert alert-${type}`;
+        alert.textContent = message;
+
+        messageArea.appendChild(alert);
+
+    }
+
+
+    // Clear messages
+    function clearMessage() {
+        messageArea.textContent = "";
+    }
+
+
+    // Change which tab looks active
+    function setActiveButton(activeButton) {
+
+        const buttons = [
+            allTasksBtn,
+            myTasksBtn,
+            completedBtn
+        ];
+
+        buttons.forEach(button => {
+
+            button.classList.remove("btn-dark");
+            button.classList.add("btn-outline-secondary");
+
+        });
+
+        activeButton.classList.remove("btn-outline-secondary");
+        activeButton.classList.add("btn-dark");
+
+    }
+
+
+    // Filter tasks based on the selected tab
+    function filterTasks() {
+
+        const taskCards = document.querySelectorAll(".task-card");
+
+        taskCards.forEach(card => {
+
+            const taskId = Number(card.dataset.id);
+
+            const task = tasks.find(item => item.id === taskId);
+
+            if (!task) {
+                card.style.display = "none";
+                return;
+            }
+
+            if (currentFilter === "all") {
+                card.style.display = "block";
+            }
+
+            else if (currentFilter === "my") {
+                card.style.display =
+                    task.assignee === "Username" ? "block" : "none";
+            }
+
+            else if (currentFilter === "completed") {
+                card.style.display =
+                    task.status === "completed" ? "block" : "none";
+            }
+
+        });
+
+    }
+
+
+    // All tasks tab
+    allTasksBtn.addEventListener("click", function () {
+
+        currentFilter = "all";
+
+        setActiveButton(allTasksBtn);
+
+        filterTasks();
+
+    });
+
+
+    // My tasks tab
+    myTasksBtn.addEventListener("click", function () {
+
+        currentFilter = "my";
+
+        setActiveButton(myTasksBtn);
+
+        filterTasks();
+
+    });
+
+
+    // Completed tasks tab
+    completedBtn.addEventListener("click", function () {
+
+        currentFilter = "completed";
+
+        setActiveButton(completedBtn);
+
+        filterTasks();
+
+    });
+
+
+    // Update task count
+    function updateTaskCount() {
+
+        taskCount.textContent = tasks.length;
+
+    }
+
+
+    // Create a task card
+    function createTaskCard(taskData) {
+
+        const task = document.createElement("div");
+
+        task.className = "card mb-3 shadow-sm task-card";
+
+        task.dataset.id = taskData.id;
+
+
+        // Card body
+        const cardBody = document.createElement("div");
+
+        cardBody.className = "card-body";
+
+
+        // Row
+        const row = document.createElement("div");
+
+        row.className = "row align-items-center";
+
+
+        // Task name and assignee
+        const nameColumn = document.createElement("div");
+
+        nameColumn.className = "col-md-5";
+
+        const name = document.createElement("h5");
+
+        name.textContent = taskData.name;
+
+        const assignee = document.createElement("small");
+
+        assignee.textContent = "Assigned to: " + taskData.assignee;
+
+        nameColumn.appendChild(name);
+        nameColumn.appendChild(assignee);
+
+
+        // Due date
+        const dateColumn = document.createElement("div");
+
+        dateColumn.className = "col-md-2";
+
+        const dateLabel = document.createElement("small");
+
+        dateLabel.className = "text-muted";
+        dateLabel.textContent = "Due";
+
+        const date = document.createElement("p");
+
+        date.textContent = taskData.dueDate.split("T")[0];
+
+        dateColumn.appendChild(dateLabel);
+        dateColumn.appendChild(date);
+
+
+        // Points
+        const pointsColumn = document.createElement("div");
+
+        pointsColumn.className = "col-md-2";
+
+        const pointsLabel = document.createElement("small");
+
+        pointsLabel.className = "text-muted";
+        pointsLabel.textContent = "Points";
+
+        const points = document.createElement("p");
+
+        points.textContent = taskData.points + " points";
+
+        pointsColumn.appendChild(pointsLabel);
+        pointsColumn.appendChild(points);
+
+
+        // Status
+        const statusColumn = document.createElement("div");
+
+        statusColumn.className = "col-md-2";
+
+        const badge = document.createElement("span");
+
+        badge.classList.add("badge");
+
+        if (taskData.status === "completed") {
+
+            badge.classList.add("bg-success");
+            badge.textContent = "Completed";
+
+        } else {
+
+            badge.classList.add("bg-warning", "text-dark");
+            badge.textContent = "To do";
+
+        }
+
+        statusColumn.appendChild(badge);
+
+
+        // Checkbox
+        const checkboxColumn = document.createElement("div");
+
+
+        checkboxColumn.className = "col-md-1 text-end";
+
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+
+        checkbox.className = "form-check-input complete-checkbox";
+
+        checkbox.checked = taskData.status === "completed";
+
+        checkbox.addEventListener("change", async function () {
+
+            await updateTaskStatus(taskData.id, this.checked, this, badge);
+
+        });
+
+        checkboxColumn.appendChild(checkbox);
+        // Delete button
+const deleteButton = document.createElement("button");
+
+deleteButton.className = "btn btn-outline-danger btn-sm mt-2";
+deleteButton.textContent = "Delete";
+
+deleteButton.addEventListener("click", async function () {
+
+    if (!confirm("Are you sure you want to delete this task?")) {
+        return;
+    }
+
+    try {
+
+        deleteButton.disabled = true;
+        deleteButton.textContent = "Deleting...";
+
+        const response = await fetch(`/tasks/${taskData.id}`, {
+            method: "DELETE"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Could not delete task.");
+        }
+
+        // Remove the task from the local task list
+        tasks = tasks.filter(item => item.id !== taskData.id);
+
+        // Refresh the dashboard
+        renderTasks();
+
+        showMessage("Task deleted successfully!", "success");
+
+    } catch (error) {
+
+        console.error("Error deleting task:", error);
+
+        showMessage(error.message || "Unable to delete task.");
+
+        deleteButton.disabled = false;
+        deleteButton.textContent = "Delete";
+
+    }
+
+});
+
+checkboxColumn.appendChild(deleteButton);
+
+
+        // Put everything together
+        row.appendChild(nameColumn);
+        row.appendChild(dateColumn);
+        row.appendChild(pointsColumn);
+        row.appendChild(statusColumn);
+        row.appendChild(checkboxColumn);
+
+        cardBody.appendChild(row);
+
+        task.appendChild(cardBody);
+
+        return task;
+
+    }
+
+
+    // Display all tasks
+    function renderTasks() {
+
+        taskList.textContent = "";
+
+        tasks.forEach(taskData => {
+
+            const taskCard = createTaskCard(taskData);
+
+            taskList.appendChild(taskCard);
+
+        });
+
+        updateTaskCount();
+
+        filterTasks();
+
+    }
+
+
+    // Load tasks from PostgreSQL
+    async function loadTasks() {
+
+        try {
+
+            clearMessage();
+
+            const response = await fetch("/tasks");
+
+            if (!response.ok) {
+                throw new Error("Could not load tasks from the database.");
+            }
+
+            tasks = await response.json();
+
+            renderTasks();
+
+        } catch (error) {
+
+            console.error("Error loading tasks:", error);
+
+            showMessage("Unable to load chores. Please try again.");
+
+        }
+
+    }
+
+
+    // Create a new task in PostgreSQL
+    document
+        .getElementById("createTaskForm")
+        .addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            clearMessage();
+
+            const name = document.getElementById("taskName").value.trim();
+
+            const assignee = document.getElementById("taskAssignee").value;
+
+            const dueDate = document.getElementById("taskDueDate").value;
+
+            const points = Number(
+                document.getElementById("taskPoints").value
+            );
+
+            if (!name || !assignee || !dueDate || points < 1) {
+
+                showMessage("Please complete all required fields.");
+
+                return;
+
+            }
+
+
+            const createButton = document.getElementById("createTaskBtn");
+
+            createButton.disabled = true;
+            createButton.textContent = "Creating...";
+
+
+            try {
+
+                const response = await fetch("/tasks", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        name: name,
+                        assignee: assignee,
+                        dueDate: dueDate,
+                        points: points
+                    })
+
+                });
+
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || "Could not create task.");
+                }
+
+
+                // Add the task returned by PostgreSQL
+                tasks.unshift(result);
+
+                renderTasks();
+
+
+                // Reset form
+                this.reset();
+
+
+                // Close modal
+                bootstrap.Modal
+                    .getOrCreateInstance(
+                        document.getElementById("createTaskModal")
+                    )
+                    .hide();
+
+
+                showMessage("Task created successfully!", "success");
+
+            } catch (error) {
+
+                console.error("Error creating task:", error);
+
+                showMessage(error.message || "Unable to create task.");
+
+            } finally {
+
+                createButton.disabled = false;
+                createButton.textContent = "Create Task";
+
+            }
+
+        });
+
+
+    // Update task status in PostgreSQL
+    async function updateTaskStatus(taskId, isCompleted, checkbox, badge) {
+
+        const newStatus = isCompleted ? "completed" : "todo";
+
+        const task = tasks.find(item => item.id === taskId);
+
+        if (!task) {
+            return;
+        }
+
+        const previousStatus = task.status;
+
+        try {
+
+            checkbox.disabled = true;
+
+            const response = await fetch(`/tasks/${taskId}`, {
+
+                method: "PATCH",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    status: newStatus
+                })
+
+            });
+
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Could not update task.");
+            }
+
+
+            // Update the task using the database response
+            Object.assign(task, result);
+
+
+            // Update badge
+            if (task.status === "completed") {
+
+                badge.textContent = "Completed";
+                badge.className = "badge bg-success";
+
+            } else {
+
+                badge.textContent = "To do";
+                badge.className = "badge bg-warning text-dark";
+
+            }
+
+
+            filterTasks();
+
+            clearMessage();
+
+        } catch (error) {
+
+            console.error("Error updating task:", error);
+
+            // Restore the previous checkbox state
+            task.status = previousStatus;
+
+            checkbox.checked = previousStatus === "completed";
+
+            showMessage("Unable to update task. Please try again.");
+
+        } finally {
+
+            checkbox.disabled = false;
+
+        }
+
+    }
+
+
+    // Load database tasks when the page opens
+    loadTasks();
+
+</script>
 
 </body>
 </html>
