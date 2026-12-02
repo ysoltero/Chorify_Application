@@ -1,12 +1,21 @@
-<link rel="stylesheet" href="/css/login.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Chorify</title>
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+
 
 <header>
     <div class="logo">Chorify</div>
 
     <nav>
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/login">Login</a>
+
+
+        <a href="/login.html">Login</a>
     </nav>
 </header>
 
@@ -20,7 +29,7 @@
 
             <div class="form-group">
                 <label for="username">
-                    Email address or username
+                    Username
                 </label>
 
                 <input
@@ -42,18 +51,7 @@
                 >
             </div>
 
-            <div class="login-options">
 
-                <label class="remember-me">
-                    <input type="checkbox" name="remember">
-                    Remember me
-                </label>
-
-                <a href="/forgot-password">
-                    Forgot password?
-                </a>
-
-            </div>
 
             <button type="submit" class="login-button">
                 Log in
@@ -98,3 +96,6 @@ document.querySelector('form[action="/login"]').addEventListener('submit', async
     }
 });
 </script>
+
+</body>
+</html>
