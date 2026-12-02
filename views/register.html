@@ -1,0 +1,88 @@
+<link rel="stylesheet" href="/css/login.css">
+
+<header>
+    <div class="logo">Chorify</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/login.html">Login</a>
+    </nav>
+</header>
+
+<main class="main-container">
+
+    <div class="login-container">
+
+        <h1>Create a Chorify account</h1>
+
+        <form action="/register" method="POST">
+
+            <div class="form-group">
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                >
+            </div>
+
+
+            <button type="submit" class="login-button">
+                Create account
+            </button>
+
+        </form>
+
+        <div class="create-account">
+            Already have an account?
+            <a href="/login.html">Log in</a>
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+document.querySelector('form[action="/register"]').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    try {
+        const response = await fetch('/register', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            credentials: 'same-origin',
+            body: JSON.stringify({username, password})
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            alert(result.error || 'Registration failed');
+            return;
+        }
+
+        window.location.href = '/login.html';
+    } catch (err) {
+        alert('Could not connect to the server');
+    }
+});
+</script>

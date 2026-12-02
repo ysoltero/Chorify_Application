@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS tasks (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    assignee VARCHAR(100) NOT NULL,
+    due_date DATE NOT NULL,
+    points INTEGER NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'todo'
+);

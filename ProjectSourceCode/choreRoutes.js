@@ -20,6 +20,26 @@ router.get('/my-chores', async (req, res) => {
     }
 });
 
+router.get('/households/:id/chores', async (req, res) => {
+    const householdId = Number(req.params.id);
+    if (!Number.isInteger(householdId) || householdId <= 0) {
+        return res.status(400).json({message: 'Invalid household ID'});
+    }
+    try {
+        const chores = await db.any(
+            `SELECT id, name, points, assigned_to, household_id,
+                    due_date::text AS due_date, completed
+             FROM chores WHERE household_id = $1
+             ORDER BY completed, due_date NULLS LAST, id`,
+            [householdId]
+        );
+        return res.json({chores});
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({message: 'Failed to load chores'});
+    }
+});
+
 router.post('/assigned-chores', async (req, res) => {
     const {name, points, assigned_to, household_id, due_date} = req.body;
     const id = Number(household_id);

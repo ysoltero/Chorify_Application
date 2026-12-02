@@ -13,6 +13,7 @@ const app = express();
 
 // Middleware to parse JSON and URL-encoded form data
 app.use(express.json());
+app.use("/MilestoneSubmissions", express.static("MilestoneSubmissions"));
 app.use(express.urlencoded({ extended: true }));
 
 // GET / - Basic landing or health check route
