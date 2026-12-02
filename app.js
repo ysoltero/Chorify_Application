@@ -166,5 +166,24 @@ app.get('/api/scoreboard', async (req, res) => {
   }
 });
 
+app.get('/points/:username', async (req, res) => {
+    try {
+        const username = req.params.username;
+
+        const result = await db.one(`
+            SELECT COALESCE(SUM(points), 0) AS total_points
+            FROM tasks
+            WHERE assignee = $1
+            AND status = 'completed'
+        `, [username]);
+
+        res.json(result);
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'Could not retrieve points' });
+    }
+});
+
 // Export app for Mocha/Chai-HTTP testing (do NOT call app.listen here)
 module.exports = app;

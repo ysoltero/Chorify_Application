@@ -171,7 +171,7 @@
 
                             <li class="nav-item">
                                 <a class="nav-link" href="create-dashboard.html">
-                                    Create (+)
+                                    Dashboard
                                 </a>
                             </li>
 
@@ -231,7 +231,7 @@
                             Your current points
                         </p>
 
-                        <div class="points-number">
+                        <div class="points-number" id="pointsTotal">
                             0
                         </div>
 
@@ -284,10 +284,35 @@
     </div>
 
 
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-    </script>
+   <!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+<!-- My Points JavaScript -->
+<script>
+    async function loadPoints() {
+        try {
+            // Get the username
+            const username = "Username";
+
+            // Ask the server for this user's completed points
+            const response = await fetch(`/points/${username}`);
+
+            if (!response.ok) {
+                throw new Error("Could not load points");
+            }
+
+            const data = await response.json();
+
+            // Display the total points
+            document.getElementById("pointsTotal").textContent =
+                data.total_points;
+
+        } catch (error) {
+            console.error("Error loading points:", error);
+        }
+    }
+
+    loadPoints();
+</script>
 </body>
-
 </html>
