@@ -65,7 +65,7 @@
                     <a class="nav-link" href="household.html">Household</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="myChores.html">My Chores</a>
+                    <a class="nav-link active" href="myChores.html" aria-current="page">My Chores</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="myPoints.html">My Points</a>
@@ -90,13 +90,13 @@
                     </button>
                     <div class="collapse navbar-collapse" id="navbarLinks">
                         <ul class="navbar-nav ms-auto">
-                            <li class="nav-item"><a class="nav-link active" href="create-dashboard.html">Create (+)</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="household.html" aria-current="page">My Household</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="myChores.html">My Chores</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="myPoints.html">My Points</a></li>
+                            <li class="nav-item"><a class="nav-link" href="create-dashboard.html">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="household.html">My Household</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="myChores.html" aria-current="page">My Chores</a></li>
+                            <li class="nav-item"><a class="nav-link" href="myPoints.html">My Points</a></li>
 <li class="nav-item"><a class="nav-link" href="scoreboard.html">Scoreboard</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="myProfile.html">My Profile</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="settings.html">Settings</a></li>
+                            <li class="nav-item"><a class="nav-link" href="myProfile.html">My Profile</a></li>
+                            <li class="nav-item"><a class="nav-link" href="settings.html">Settings</a></li>
                         </ul>
                     </div>
                 </div>
@@ -114,6 +114,9 @@
         <div id="choreMessage" role="status"></div>
         <h4>To do:</h4>
         <div id="myChoreList" class="list-group"></div>
+
+        <h4 class="mt-4">Completed</h4>
+        <div id="completedChoreList" class="list-group"></div>
     </div>
 </div>
 
@@ -161,12 +164,14 @@ async function loadMyChores() {
     const list = document.getElementById('myChoreList');
     list.replaceChildren();
 
+    const completedList = document.getElementById('completedChoreList');
+    completedList.replaceChildren();
+
     if (data.chores.length === 0) {
         const empty = document.createElement('p');
         empty.className = 'text-secondary';
         empty.textContent = 'No chores assigned to you yet.';
         list.appendChild(empty);
-        return;
     }
 
     data.chores.forEach(chore => {
@@ -188,8 +193,43 @@ async function loadMyChores() {
         item.appendChild(title);
         item.appendChild(details);
         item.appendChild(status);
-        list.appendChild(item);
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-outline-primary btn-sm ms-2';
+        button.textContent = chore.completed ? 'Mark incomplete' : 'Complete';
+
+        button.addEventListener('click', async () => {
+            try {
+                const action = chore.completed ? 'uncomplete' : 'complete';
+
+                await choreApi('/chores/' + chore.id + '/' + action, {
+                    method: 'PATCH',
+                    body: JSON.stringify({username: currentUser})
+                });
+
+                await loadMyChores();
+            } catch (err) {
+                showChoreMessage(err.message, true);
+            }
+        });
+
+        item.appendChild(button);
+
+        if (chore.completed) {
+            completedList.appendChild(item);
+        } else {
+            list.appendChild(item);
+        }
     });
+
+    if (!list.children.length) {
+        list.textContent = 'No incomplete chores.';
+    }
+
+    if (!completedList.children.length) {
+        completedList.textContent = 'No completed chores yet.';
+    }
 }
 
 document.getElementById('assignChoreForm').addEventListener('submit', async e => {
