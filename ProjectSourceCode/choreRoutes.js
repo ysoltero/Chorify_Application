@@ -163,19 +163,20 @@ router.delete('/chores/:id', async (req, res) => {
     const username = req.authUser;
 
     if (!username) {
-        return res.status(401).json({message: 'Please log in'});
+        return res.status(401).json({ message: 'Please log in' });
     }
 
     if (!Number.isInteger(id) || id <= 0) {
-        return res.status(400).json({message: 'Invalid chore ID'});
+        return res.status(400).json({ message: 'Invalid chore ID' });
     }
 
     try {
         const result = await db.tx(async t => {
 
-            // Find the chore before deleting it
+            // Make sure this chore belongs to a household
+            // created by the logged-in user
             const chore = await t.oneOrNone(
-                `SELECT id, assigned_to, completed
+                `SELECT id
                  FROM chores
                  WHERE id = $1
                  AND household_id IN (
@@ -190,25 +191,22 @@ router.delete('/chores/:id', async (req, res) => {
                 return null;
             }
 
-            // If the chore was completed, remove its awarded points
-            if (chore.completed) {
+            // Remove the reward that was given for this chore
+            const reward = await t.oneOrNone(
+                `DELETE FROM pet_chore_rewards
+                 WHERE chore_id = $1
+                 RETURNING username, points_awarded`,
+                [id]
+            );
 
-                const reward = await t.oneOrNone(
-                    `DELETE FROM pet_chore_rewards
-                     WHERE chore_id = $1
-                     RETURNING username, points_awarded`,
-                    [id]
+            // Take those points back from the user's wallet
+            if (reward) {
+                await t.none(
+                    `UPDATE pet_wallets
+                     SET balance = GREATEST(balance - $1, 0)
+                     WHERE username = $2`,
+                    [reward.points_awarded, reward.username]
                 );
-
-                // Give those points back from the user's spendable balance
-                if (reward) {
-                    await t.none(
-                        `UPDATE pet_wallets
-                         SET balance = GREATEST(balance - $1, 0)
-                         WHERE username = $2`,
-                        [reward.points_awarded, reward.username]
-                    );
-                }
             }
 
             // Delete the chore
@@ -218,7 +216,9 @@ router.delete('/chores/:id', async (req, res) => {
                 [id]
             );
 
-            return chore;
+            return {
+                pointsRemoved: reward ? reward.points_awarded : 0
+            };
         });
 
         if (!result) {
@@ -228,11 +228,13 @@ router.delete('/chores/:id', async (req, res) => {
         }
 
         return res.status(200).json({
-            message: 'Chore deleted successfully'
+            message: 'Chore deleted successfully',
+            pointsRemoved: result.pointsRemoved
         });
 
     } catch (err) {
         console.error('Error deleting task:', err);
+
         return res.status(500).json({
             error: 'Failed to delete chore'
         });
