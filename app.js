@@ -21,10 +21,6 @@ app.get('/', (req, res) => {
   res.redirect('/login.html');
 });
 
-app.get('/health', (req, res) => {
-  res.status(200).send('Server is running');
-});
-
 // POST /register - User registration route
 app.post('/register', async (req, res) => {
   const { username, password } = req.body;
