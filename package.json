@@ -9,8 +9,9 @@
     "mocha": "10.8.2"
   },
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "express": "^5.3.0",
-    "express-handlebars": "^9.0.6"
+    "express": "^4.21.2",
+    "bcryptjs": "^2.4.3",
+    "pg-promise": "^11.10.2",
+    "express-handlebars": "^7.1.3"
   }
 }

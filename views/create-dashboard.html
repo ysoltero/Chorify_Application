@@ -224,7 +224,7 @@
             <ul class="navbar-nav">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="create-dashboard.html">
+                    <a class="nav-link active" href="create-dashboard.html" aria-current="page">
                         Dashboard
                     </a>
                 </li>
@@ -246,12 +246,7 @@
                         My Points
                     </a>
                 </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="scoreboard.html">
-                        Scoreboard
-                    </a>
-                </li>
+<li class="nav-item"><a class="nav-link" href="scoreboard.html">Scoreboard</a></li>
 
                 <li class="nav-item">
                     <a class="nav-link" href="myProfile.html">
@@ -301,7 +296,7 @@
                             <a
                                 class="nav-link active"
                                 href="create-dashboard.html"
-                            >
+                             aria-current="page">
                                 Dashboard
                             </a>
                         </li>
@@ -323,12 +318,7 @@
                                 My Points
                             </a>
                         </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="scoreboard.html">
-                                Scoreboard
-                            </a>
-                        </li>
+<li class="nav-item"><a class="nav-link" href="scoreboard.html">Scoreboard</a></li>
 
                         <li class="nav-item">
                             <a class="nav-link" href="myProfile.html">
@@ -374,7 +364,7 @@
                         </div>
 
                         <div>
-                            <h5>The Doe's</h5>
+                            <h5 id="householdName">My Household</h5>
                             <p>My Household</p>
                         </div>
 
@@ -392,7 +382,7 @@
                         <a
                             href="login.html"
                             class="btn btn-outline-secondary btn-sm"
-                        >
+                         id="signOutButton">
                             Sign out
                         </a>
 
@@ -454,7 +444,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-3">
 
                     <h5 class="mb-0">
-                        Tasks
+                        Your tasks
                     </h5>
 
                     <span class="text-muted">
@@ -539,23 +529,6 @@
                     </div>
 
 
-                    <!-- Description -->
-                    <div class="mb-3">
-
-                        <label for="taskDescription" class="form-label">
-                            Description
-                        </label>
-
-                        <textarea
-                            id="taskDescription"
-                            class="form-control"
-                            rows="3"
-                            placeholder="Describe the task"
-                        ></textarea>
-
-                    </div>
-
-
                     <!-- Assignee -->
                     <div class="mb-3">
 
@@ -573,13 +546,9 @@
                                 Select a household member
                             </option>
 
-                            <option value="Username">
-                                Username
-                            </option>
 
-                            <option value="Alex">
-                                Alex
-                            </option>
+
+
 
                         </select>
 
@@ -660,14 +629,14 @@
 
 <script>
 
-   // Store tasks loaded from PostgreSQL
-let tasks = [];
+    // Store tasks loaded from PostgreSQL
+    let tasks = [];
+    let dashboardUsername = "";
+    let householdId = null;
+    let householdCreator = "";
 
-// Store the username of the person currently logged in
-let currentUsername = null;
-
-// Current selected tab
-let currentFilter = "all";
+    // Current selected tab
+    let currentFilter = "all";
 
 
     // HTML elements
@@ -699,50 +668,6 @@ let currentFilter = "all";
     function clearMessage() {
         messageArea.textContent = "";
     }
-    // Get the username of the person currently logged in
-// Get the username of the person currently logged in
-async function loadCurrentUser() {
-
-    try {
-
-        const response = await fetch("/current-user");
-
-        if (!response.ok) {
-            throw new Error("Could not get current user.");
-        }
-
-        const user = await response.json();
-
-        currentUsername = user.username;
-
-        console.log("Logged-in user:", currentUsername);
-
-        // Add the logged-in user to the Assign To dropdown
-        const assigneeSelect = document.getElementById("taskAssignee");
-
-        const existingOption = Array.from(assigneeSelect.options)
-            .find(option => option.value === currentUsername);
-
-        if (!existingOption) {
-
-            const userOption = document.createElement("option");
-
-            userOption.value = currentUsername;
-            userOption.textContent = currentUsername;
-
-            assigneeSelect.appendChild(userOption);
-
-        }
-
-    } catch (error) {
-
-        console.error("Error getting current user:", error);
-
-        showMessage("Unable to determine the logged-in user.");
-
-    }
-
-}
 
 
     // Change which tab looks active
@@ -789,15 +714,13 @@ async function loadCurrentUser() {
 
             else if (currentFilter === "my") {
                 card.style.display =
-                    task.assignee === currentUsername ? "block" : "none";
+                    task.assignee === dashboardUsername ? "block" : "none";
             }
 
             else if (currentFilter === "completed") {
-            card.style.display =
-                task.status === "completed"
-                    ? "block"
-                    : "none";
-        }
+                card.style.display =
+                    task.status === "completed" ? "block" : "none";
+            }
 
         });
 
@@ -899,7 +822,7 @@ async function loadCurrentUser() {
 
         const date = document.createElement("p");
 
-        date.textContent = taskData.dueDate.split("T")[0];
+        date.textContent = taskData.dueDate ? taskData.dueDate.split("T")[0] : "No due date";
 
         dateColumn.appendChild(dateLabel);
         dateColumn.appendChild(date);
@@ -960,6 +883,7 @@ async function loadCurrentUser() {
         checkbox.className = "form-check-input complete-checkbox";
 
         checkbox.checked = taskData.status === "completed";
+        checkbox.disabled = taskData.assignee !== dashboardUsername;
 
         checkbox.addEventListener("change", async function () {
 
@@ -985,14 +909,14 @@ deleteButton.addEventListener("click", async function () {
         deleteButton.disabled = true;
         deleteButton.textContent = "Deleting...";
 
-        const response = await fetch(`/tasks/${taskData.id}`, {
+        const response = await fetch(`/chores/${taskData.id}`, {
             method: "DELETE"
         });
 
         const result = await response.json();
 
         if (!response.ok) {
-            throw new Error(result.error || "Could not delete task.");
+            throw new Error(result.message || result.error || "Could not delete task.");
         }
 
         // Remove the task from the local task list
@@ -1016,7 +940,9 @@ deleteButton.addEventListener("click", async function () {
 
 });
 
-checkboxColumn.appendChild(deleteButton);
+if (dashboardUsername === householdCreator) {
+            checkboxColumn.appendChild(deleteButton);
+        }
 
 
         // Put everything together
@@ -1062,13 +988,19 @@ checkboxColumn.appendChild(deleteButton);
 
             clearMessage();
 
-            const response = await fetch("/tasks");
+            const response = await fetch(`/households/${householdId}/chores`);
 
             if (!response.ok) {
                 throw new Error("Could not load tasks from the database.");
             }
 
-            tasks = await response.json();
+            const data = await response.json();
+            tasks = data.chores.map(chore => ({
+                ...chore,
+                assignee: chore.assigned_to,
+                dueDate: chore.due_date,
+                status: chore.completed ? "completed" : "todo"
+            }));
 
             renderTasks();
 
@@ -1102,7 +1034,7 @@ checkboxColumn.appendChild(deleteButton);
                 document.getElementById("taskPoints").value
             );
 
-            if (!name || !assignee || !dueDate || points < 1) {
+            if (!householdId || !name || !assignee || !dueDate || points < 1) {
 
                 showMessage("Please complete all required fields.");
 
@@ -1119,7 +1051,7 @@ checkboxColumn.appendChild(deleteButton);
 
             try {
 
-                const response = await fetch("/tasks", {
+                const response = await fetch("/assigned-chores", {
 
                     method: "POST",
 
@@ -1129,8 +1061,9 @@ checkboxColumn.appendChild(deleteButton);
 
                     body: JSON.stringify({
                         name: name,
-                        assignee: assignee,
-                        dueDate: dueDate,
+                        assigned_to: assignee,
+                        due_date: dueDate,
+                        household_id: householdId,
                         points: points
                     })
 
@@ -1140,12 +1073,12 @@ checkboxColumn.appendChild(deleteButton);
                 const result = await response.json();
 
                 if (!response.ok) {
-                    throw new Error(result.error || "Could not create task.");
+                    throw new Error(result.message || result.error || "Could not create task.");
                 }
 
 
                 // Add the task returned by PostgreSQL
-                tasks.unshift(result);
+                await loadTasks();
 
                 renderTasks();
 
@@ -1197,7 +1130,7 @@ checkboxColumn.appendChild(deleteButton);
 
             checkbox.disabled = true;
 
-            const response = await fetch(`/tasks/${taskId}`, {
+            const response = await fetch(`/chores/${taskId}/${isCompleted ? "complete" : "uncomplete"}`, {
 
                 method: "PATCH",
 
@@ -1206,7 +1139,7 @@ checkboxColumn.appendChild(deleteButton);
                 },
 
                 body: JSON.stringify({
-                    status: newStatus
+                    username: dashboardUsername
                 })
 
             });
@@ -1215,12 +1148,13 @@ checkboxColumn.appendChild(deleteButton);
             const result = await response.json();
 
             if (!response.ok) {
-                throw new Error(result.error || "Could not update task.");
+                throw new Error(result.message || result.error || "Could not update task.");
             }
 
 
             // Update the task using the database response
-            Object.assign(task, result);
+            task.status = newStatus;
+            task.completed = isCompleted;
 
 
             // Update badge
@@ -1262,17 +1196,108 @@ checkboxColumn.appendChild(deleteButton);
 
 
     // Load database tasks when the page opens
-    // Load the logged-in user first, then load tasks
-    async function initializeDashboard() {
+async function loadTaskAssignees() {
+    const select = document.getElementById('taskAssignee');
+    select.replaceChildren();
 
-        await loadCurrentUser();
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Select a household member';
+    select.appendChild(placeholder);
+
+    try {
+        const sessionResponse = await fetch('/session');
+        if (!sessionResponse.ok) throw new Error('Please log in');
+
+        const session = await sessionResponse.json();
+        dashboardUsername = session.username;
+        const householdResponse = await fetch(
+            '/households?username=' + encodeURIComponent(session.username)
+        );
+        if (!householdResponse.ok) throw new Error('Could not load households');
+
+        const householdData = await householdResponse.json();
+        const savedId = Number(localStorage.getItem('chorifyHouseholdId'));
+        const household = householdData.households.find(
+            h => h.household_id === savedId
+        );
+
+        if (!household) {
+            placeholder.textContent = 'Select a household on the Household page first';
+            return;
+        }
+
+        householdId = household.household_id;
+        householdCreator = household.created_by;
+        document.getElementById('householdName').textContent = household.household_name;
+        document.querySelector('.profile-circle').textContent =
+            household.household_name.charAt(0).toUpperCase();
+
+        const response = await fetch('/households/' + household.household_id + '/members');
+        if (!response.ok) throw new Error('Could not load household members');
+
+        const data = await response.json();
+
+        data.members.forEach(member => {
+            const option = document.createElement('option');
+            option.value = member.username;
+            option.textContent = member.username;
+            select.appendChild(option);
+        });
+    } catch (err) {
+        console.error(err);
+        placeholder.textContent = err.message;
+    }
+}
+
+document.getElementById('createTaskModal').addEventListener(
+    'show.bs.modal', loadTaskAssignees
+);
+
+
+    async function initializeDashboard() {
+        const sessionResponse = await fetch('/session');
+
+        if (!sessionResponse.ok) {
+            window.location.href = '/login.html';
+            return;
+        }
+
+        await loadTaskAssignees();
+
+        if (!householdId) {
+            showMessage("Please select a household on the Household page.");
+            return;
+        }
 
         await loadTasks();
-
     }
 
     initializeDashboard();
 
+</script>
+
+
+<script>
+document.getElementById("signOutButton").addEventListener("click", async function(event) {
+    event.preventDefault();
+
+    try {
+        const response = await fetch("/logout", {
+            method: "POST"
+        });
+
+        if (!response.ok) {
+            throw new Error("Logout failed");
+        }
+
+        localStorage.removeItem("chorifyHouseholdId");
+        window.location.href = "/login.html";
+    } catch (err) {
+        console.error(err);
+        alert("Unable to sign out. Please try again.");
+    }
+});
 </script>
 
 </body>
