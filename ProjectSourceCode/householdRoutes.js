@@ -63,7 +63,7 @@ router.use(async (req, res, next) => {
     req.authUser = username;
     if (['POST','PATCH','PUT','DELETE'].includes(req.method)) {
         const origin = req.get('origin');
-        const expectedOrigin = req.protocol + '://' + req.get('host');
+        const expectedOrigin = process.env.RENDER_EXTERNAL_URL || (req.protocol + '://' + req.get('host'));
         if (origin && origin !== expectedOrigin) return res.status(403).json({message:'Invalid request origin'});
     }
     if (req.path === '/households' && req.method === 'GET' && req.query.username !== username) return res.status(403).json({message:'Not authorized'});
