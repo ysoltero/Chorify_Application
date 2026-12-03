@@ -191,6 +191,7 @@
             }
         }
     </style>
+<link rel="stylesheet" href="/css/pet.css">
 </head>
 
 <body>
@@ -471,11 +472,14 @@
 
 
 <!-- Kangaroo mascot -->
-<img
-    src="/MilestoneSubmissions/wireframes/Mascot.png"
-    class="kangaroo"
-    alt="Chorify mascot"
->
+<div class="kangaroo" id="dashboardPet">
+    <img
+        src="/MilestoneSubmissions/wireframes/Mascot.png"
+        class="pet-base"
+        alt="Chorify mascot"
+    >
+    <div id="dashboardAccessories"></div>
+</div>
 
 
 <!-- Create Task Modal -->
@@ -1300,5 +1304,6 @@ document.getElementById("signOutButton").addEventListener("click", async functio
 });
 </script>
 
+<script src="/js/pet.js"></script>
 </body>
 </html>
