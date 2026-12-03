@@ -1,5 +1,4 @@
 # Chorify_Application
-Chorify
 
 Chorify is a web application designed to make managing household chores easier. Users can create and assign chores, set deadlines, complete tasks, and earn points.
 
