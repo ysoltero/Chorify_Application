@@ -18,6 +18,10 @@ app.use(express.urlencoded({ extended: true }));
 
 // GET / - Basic landing or health check route
 app.get('/', (req, res) => {
+  res.redirect('/login.html');
+});
+
+app.get('/health', (req, res) => {
   res.status(200).send('Server is running');
 });
 
