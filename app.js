@@ -57,4 +57,6 @@ app.use(householdRoutes);
 app.use(choreRoutes);
 app.use(scoreboard);
 
+app.use(require('./ProjectSourceCode/petRoutes'));
+
 module.exports = app;
