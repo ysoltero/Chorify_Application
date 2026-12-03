@@ -18,7 +18,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // GET / - Basic landing or health check route
 app.get('/', (req, res) => {
-  res.status(200).send('Server is running');
+  res.redirect('/login.html');
 });
 
 // POST /register - User registration route
