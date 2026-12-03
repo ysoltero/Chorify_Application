@@ -2,7 +2,7 @@
 const chai = require('chai');
 const chaiHttp = require('chai-http');
 const app = require('../app');
-const db = require('../src/db'); // Adjust path if db.js is in root
+const db = require('../ProjectSourceCode/src/db'); // Adjust path if db.js is in root
 const { expect } = chai;
 
 chai.use(chaiHttp);
