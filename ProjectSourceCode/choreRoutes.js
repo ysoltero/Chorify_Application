@@ -159,37 +159,84 @@ router.patch('/chores/:id/uncomplete', async (req, res) => {
 
 
 router.delete('/chores/:id', async (req, res) => {
-  const id = Number(req.params.id);
-  const username = req.authUser;
+    const id = Number(req.params.id);
+    const username = req.authUser;
 
-  if (!username) {
-    return res.status(401).json({message: 'Please log in'});
-  }
-
-  if (!Number.isInteger(id) || id <= 0) {
-    return res.status(400).json({message: 'Invalid chore ID'});
-  }
-
-  try {
-    const result = await db.result(
-      `DELETE FROM chores
-       WHERE id = $1 AND household_id IN (
-         SELECT household_id FROM households
-         WHERE created_by = $2
-       )`,
-      [id, username]
-    );
-
-    if (result.rowCount === 0) {
-      return res.status(404).json({ error: 'Chore not found or deletion not permitted' });
+    if (!username) {
+        return res.status(401).json({message: 'Please log in'});
     }
 
-    res.status(200).json({ message: 'Chore deleted successfully' });
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({message: 'Invalid chore ID'});
+    }
 
-  } catch (err) {
-    console.error('Error deleting task:', err);
-    res.status(500).json({ error: 'Failed to delete chore' });
-  }
+    try {
+        const result = await db.tx(async t => {
+
+            // Find the chore before deleting it
+            const chore = await t.oneOrNone(
+                `SELECT id, assigned_to, completed
+                 FROM chores
+                 WHERE id = $1
+                 AND household_id IN (
+                     SELECT household_id
+                     FROM households
+                     WHERE created_by = $2
+                 )`,
+                [id, username]
+            );
+
+            if (!chore) {
+                return null;
+            }
+
+            // If the chore was completed, remove its awarded points
+            if (chore.completed) {
+
+                const reward = await t.oneOrNone(
+                    `DELETE FROM pet_chore_rewards
+                     WHERE chore_id = $1
+                     RETURNING username, points_awarded`,
+                    [id]
+                );
+
+                // Give those points back from the user's spendable balance
+                if (reward) {
+                    await t.none(
+                        `UPDATE pet_wallets
+                         SET balance = GREATEST(balance - $1, 0)
+                         WHERE username = $2`,
+                        [reward.points_awarded, reward.username]
+                    );
+                }
+            }
+
+            // Delete the chore
+            await t.none(
+                `DELETE FROM chores
+                 WHERE id = $1`,
+                [id]
+            );
+
+            return chore;
+        });
+
+        if (!result) {
+            return res.status(404).json({
+                error: 'Chore not found or deletion not permitted'
+            });
+        }
+
+        return res.status(200).json({
+            message: 'Chore deleted successfully'
+        });
+
+    } catch (err) {
+        console.error('Error deleting task:', err);
+        return res.status(500).json({
+            error: 'Failed to delete chore'
+        });
+    }
 });
 
 module.exports = router;
