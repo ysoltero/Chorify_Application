@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,13 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Chores | Chorify</title>
 
+    <!-- Bootstrap CSS -->
+     <!--sidebar menu, sandwhich on top right, menu opens from the left-->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <style>
         body {
             background-color: #c0d5ff;
         }
-
         .app-layout {
             display: flex;
             min-height: 100vh;
@@ -50,205 +49,232 @@
         }
     </style>
 </head>
-
 <body>
-
-<div class="app-layout">
-
-    <!-- Sidebar -->
-    <div class="offcanvas offcanvas-start app-sidebar"
-         tabindex="-1"
-         id="navbarNav"
-         aria-labelledby="navbarNavLabel"
-         data-bs-backdrop="false"
-         data-bs-scroll="true">
-
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="navbarNavLabel">Main Menu</h5>
-            <button type="button" class="btn-close"
-                    data-bs-dismiss="offcanvas"
-                    aria-label="Close"></button>
-        </div>
-
-        <div class="offcanvas-body">
-            <ul class="navbar-nav">
-                <li class="nav-item">
+    <div class="app-layout">
+        <div class="offcanvas offcanvas-start app-sidebar" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel" data-bs-backdrop="false" data-bs-scroll="true">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="navbarNavLabel">Main Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav">
+                <li class = "nav-item">
                     <a class="nav-link" href="create-dashboard.html">Dashboard</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="household.html">Household</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link active" href="myChores.html">My Chores</a>
+                    <a class="nav-link active" href="myChores.html" aria-current="page">My Chores</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="myPoints.html">My Points</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="scoreboard.html">Scoreboard</a>
-                </li>
+<li class="nav-item"><a class="nav-link" href="scoreboard.html">Scoreboard</a></li>
                 <li class="nav-item">
                     <a class="nav-link" href="myProfile.html">My Profile</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="settings.html">Settings</a>
                 </li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Main content -->
-    <div class="app-main">
-
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <div class="container-fluid">
-
-                <a class="navbar-brand" href="#">Chorify</a>
-
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="offcanvas"
-                        data-bs-target="#navbarNav"
-                        aria-controls="navbarNav"
-                        aria-label="Open navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="navbarLinks">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="create-dashboard.html">Dashboard</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="household.html">My Household</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="myChores.html">My Chores</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="myPoints.html">My Points</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="myProfile.html">My Profile</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="settings.html">Settings</a>
-                        </li>
-                    </ul>
-                </div>
+                </ul>
             </div>
-        </nav>
-
-        <!-- My Chores -->
-        <div class="container mt-4">
-
-            <h2 class="mb-3">My Chores</h2>
-
-            <div class="card shadow-sm mb-3">
-                <div class="card-body">
-
-                    <p class="text-secondary mb-0">
-                        Complete your tasks and grab your points!
-                    </p>
-
-                    <h1 class="mb-0">To do:</h1>
-
-                    <div id="messageArea"></div>
-
-                    <div id="myChoresList" class="mt-3"></div>
-
-                </div>
-            </div>
-
         </div>
+
+        <div class="app-main">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="#">Chorify</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Open navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarLinks">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item"><a class="nav-link" href="create-dashboard.html">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="household.html">My Household</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="myChores.html" aria-current="page">My Chores</a></li>
+                            <li class="nav-item"><a class="nav-link" href="myPoints.html">My Points</a></li>
+<li class="nav-item"><a class="nav-link" href="scoreboard.html">Scoreboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="myProfile.html">My Profile</a></li>
+                            <li class="nav-item"><a class="nav-link" href="settings.html">Settings</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container mt-4">
+
+
+<h2 class="mb-3">My Chores</h2>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <p class="text-secondary">Complete your tasks and grab your points!</p>
+        <h5 id="choreUsername"></h5>
+        <div id="choreMessage" role="status"></div>
+        <h4>To do:</h4>
+        <div id="myChoreList" class="list-group"></div>
+
+        <h4 class="mt-4">Completed</h4>
+        <div id="completedChoreList" class="list-group"></div>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <h5>Assign a chore</h5>
+        <form id="assignChoreForm">
+            <input id="choreName" class="form-control mb-2" placeholder="Chore name" required>
+            <input id="choreAssignee" class="form-control mb-2" placeholder="Assign to username" required>
+            <input id="chorePoints" type="number" min="0" class="form-control mb-2" placeholder="Points" required>
+            <input id="choreDueDate" type="date" class="form-control mb-2" required>
+            <button class="btn btn-primary" type="submit">Assign chore</button>
+        </form>
+    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 
 <script>
+let currentUser = null;
 
-    const myChoresList = document.getElementById("myChoresList");
-    const messageArea = document.getElementById("messageArea");
+function showChoreMessage(text, error = false) {
+    const message = document.getElementById('choreMessage');
+    message.textContent = text;
+    message.className = error ? 'alert alert-danger' : 'alert alert-success';
+}
 
-    // Display messages
-    function showMessage(message) {
-        messageArea.textContent = "";
+async function choreApi(url, options = {}) {
+    const response = await fetch(url, {
+        credentials: 'same-origin',
+        ...options,
+        headers: {'Content-Type': 'application/json', ...options.headers}
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || 'Request failed');
+    return data;
+}
 
-        const alert = document.createElement("div");
-        alert.className = "alert alert-danger mt-3";
-        alert.textContent = message;
+async function loadMyChores() {
+    const data = await choreApi('/my-chores?username=' + encodeURIComponent(currentUser));
+    const list = document.getElementById('myChoreList');
+    list.replaceChildren();
 
-        messageArea.appendChild(alert);
+    const completedList = document.getElementById('completedChoreList');
+    completedList.replaceChildren();
+
+    if (data.chores.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'text-secondary';
+        empty.textContent = 'No chores assigned to you yet.';
+        list.appendChild(empty);
     }
 
-    // Load chores from PostgreSQL
-    async function loadMyChores() {
+    data.chores.forEach(chore => {
+        const item = document.createElement('div');
+        item.className = 'list-group-item';
 
-        try {
+        const title = document.createElement('strong');
+        title.textContent = chore.name;
 
-            const response = await fetch("/tasks");
+        const details = document.createElement('p');
+        details.className = 'mb-0 text-secondary';
+        details.textContent = 'Due: ' + (chore.due_date || 'No due date') +
+            ' | Points: ' + chore.points;
 
-            if (!response.ok) {
-                throw new Error("Could not load chores.");
+        const status = document.createElement('span');
+        status.className = chore.completed ? 'badge bg-success' : 'badge bg-secondary';
+        status.textContent = chore.completed ? 'Completed' : 'To do';
+
+        item.appendChild(title);
+        item.appendChild(details);
+        item.appendChild(status);
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-outline-primary btn-sm ms-2';
+        button.textContent = chore.completed ? 'Mark incomplete' : 'Complete';
+
+        button.addEventListener('click', async () => {
+            try {
+                const action = chore.completed ? 'uncomplete' : 'complete';
+
+                await choreApi('/chores/' + chore.id + '/' + action, {
+                    method: 'PATCH',
+                    body: JSON.stringify({username: currentUser})
+                });
+
+                await loadMyChores();
+            } catch (err) {
+                showChoreMessage(err.message, true);
             }
+        });
 
-            const tasks = await response.json();
+        item.appendChild(button);
 
-            myChoresList.textContent = "";
+        if (chore.completed) {
+            completedList.appendChild(item);
+        } else {
+            list.appendChild(item);
+        }
+    });
 
-            // Only show chores that are not completed
-            const todoTasks = tasks.filter(task => task.status === "todo");
+    if (!list.children.length) {
+        list.textContent = 'No incomplete chores.';
+    }
 
-            if (todoTasks.length === 0) {
-                myChoresList.textContent = "You have no chores to do right now!";
-                return;
-            }
+    if (!completedList.children.length) {
+        completedList.textContent = 'No completed chores yet.';
+    }
+}
 
-            todoTasks.forEach(task => {
+document.getElementById('assignChoreForm').addEventListener('submit', async e => {
+    e.preventDefault();
 
-                const chore = document.createElement("div");
-                chore.className = "card shadow-sm mb-3";
+    try {
+        const household_id = Number(localStorage.getItem('chorifyHouseholdId'));
+        if (!household_id) throw new Error('Select a household first');
 
-                const cardBody = document.createElement("div");
-                cardBody.className = "card-body";
+        const data = {
+            name: document.getElementById('choreName').value.trim(),
+            assigned_to: document.getElementById('choreAssignee').value.trim(),
+            points: Number(document.getElementById('chorePoints').value),
+            due_date: document.getElementById('choreDueDate').value,
+            household_id
+        };
 
-                const name = document.createElement("h4");
-                name.textContent = task.name;
+        await choreApi('/assigned-chores', {
+            method: 'POST',
+            body: JSON.stringify(data)
+        });
 
-                const assignee = document.createElement("p");
-                assignee.className = "mb-1";
-                assignee.textContent = "Assigned to: " + task.assignee;
+        e.target.reset();
+        showChoreMessage('Chore assigned successfully');
+        await loadMyChores();
+    } catch (err) {
+        showChoreMessage(err.message, true);
+    }
+});
 
-                const dueDate = document.createElement("p");
-                dueDate.className = "mb-1";
-                dueDate.textContent = "Due: " + task.dueDate.split("T")[0];
-
-                const points = document.createElement("p");
-                points.className = "mb-0";
-                points.textContent = "Points: " + task.points;
-
-                cardBody.appendChild(name);
-                cardBody.appendChild(assignee);
-                cardBody.appendChild(dueDate);
-                cardBody.appendChild(points);
-
-                chore.appendChild(cardBody);
-                myChoresList.appendChild(chore);
-
-            });
-
-        } catch (error) {
-
-            console.error("Error loading chores:", error);
-            showMessage("Unable to load chores. Please try again.");
-
+async function initChores() {
+    try {
+        const session = await choreApi('/session');
+        currentUser = session.username;
+        document.getElementById('choreUsername').textContent = 'Assigned to: ' + currentUser;
+        await loadMyChores();
+    } catch (err) {
+        showChoreMessage(err.message, true);
+        if (err.message === 'Please log in') {
+            window.location.href = '/login.html';
         }
     }
+}
 
-    // Load chores when the page opens
-    loadMyChores();
-
+initChores();
 </script>
 
 </body>

@@ -118,7 +118,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link active" href="myPoints.html">
+                        <a class="nav-link active" href="myPoints.html" aria-current="page">
                             My Points
                         </a>
                     </li>
@@ -194,8 +194,7 @@
 
                             <li class="nav-item">
                                 <a class="nav-link active"
-                                   href="myPoints.html"
-                                   aria-current="page">
+                                   href="myPoints.html" aria-current="page">
                                     My Points
                                 </a>
                             </li>
@@ -264,23 +263,8 @@
                             Completed Chores
                         </h4>
 
-                        <div class="d-flex justify-content-between align-items-center
-                                    border-bottom py-3">
-
-                            <div>
-                                <h6 class="mb-1">
-                                    No completed chores yet
-                                </h6>
-
-                                <small class="text-secondary">
-                                    Complete a chore to start earning points.
-                                </small>
-                            </div>
-
-                            <span class="badge bg-success">
-                                +0 points
-                            </span>
-
+                        <div id="completedChores">
+                            No completed chores yet
                         </div>
 
                     </div>
@@ -302,24 +286,60 @@
     <script>
         async function loadPoints() {
             try {
-                // Get the username
-                const username = "Username";
+                const sessionResponse = await fetch('/session');
 
-                // Ask the server for this user's completed points
-                const response = await fetch(`/points/${username}`);
+                if (!sessionResponse.ok) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                const session = await sessionResponse.json();
+
+                const response = await fetch(
+                    '/my-chores?username=' + encodeURIComponent(session.username)
+                );
 
                 if (!response.ok) {
                     throw new Error("Could not load points");
                 }
 
                 const data = await response.json();
+                const completed = data.chores.filter(chore => chore.completed);
 
-                // Display the total points
-                document.getElementById("pointsTotal").textContent =
-                    data.total_points;
+                const total = completed.reduce(
+                    (sum, chore) => sum + Number(chore.points), 0
+                );
+
+                document.getElementById("pointsTotal").textContent = total;
+
+                const list = document.getElementById("completedChores");
+
+                if (completed.length > 0) {
+                    list.textContent = "";
+
+                    completed.forEach(chore => {
+                        const row = document.createElement("div");
+                        row.className = "d-flex justify-content-between align-items-center border-bottom py-3";
+
+                        const name = document.createElement("h6");
+                        name.className = "mb-1";
+                        name.textContent = chore.name;
+
+                        const points = document.createElement("span");
+                        points.className = "badge bg-success";
+                        points.textContent = "+" + chore.points + " points";
+
+                        row.appendChild(name);
+                        row.appendChild(points);
+                        list.appendChild(row);
+                    });
+                }
 
             } catch (error) {
                 console.error("Error loading points:", error);
+                document.getElementById("pointsTotal").textContent = "—";
+                document.getElementById("completedChores").textContent =
+                    "Unable to load completed chores.";
             }
         }
 
