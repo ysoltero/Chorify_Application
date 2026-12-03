@@ -234,25 +234,45 @@
 
                 <!-- Points Summary -->
                 <div class="card shadow-sm points-card mb-4">
+                    <div class="card-body text-center p-4">
+                        <div class="row g-4 align-items-start">
 
-                    <div class="card-body text-center">
+                            <div class="col-md-6">
+                                <p class="points-label mb-2">
+                                    Leaderboard Points
+                                </p>
 
-                        <p class="points-label mb-2">
-                            Your current points
-                        </p>
+                                <div class="points-number" id="pointsTotal">
+                                    0
+                                </div>
 
-                        <div class="points-number" id="pointsTotal">
-                            0
+                                <p class="text-secondary mb-0">
+                                    Points from completed chores
+                                </p>
+                            </div>
+
+                            <div class="col-md-6">
+                                <p class="points-label mb-2">
+                                    Spendable Points
+                                </p>
+
+                                <div class="points-number" id="spendablePoints">
+                                    —
+                                </div>
+
+                                <p class="text-secondary mb-3">
+                                    Available to spend on accessories
+                                </p>
+
+                                <a href="myProfile.html#petShop"
+                                   class="btn btn-dark">
+                                    Visit Point Shop
+                                </a>
+                            </div>
+
                         </div>
-
-                        <p class="text-secondary mb-0">
-                            Keep completing chores to earn more points!
-                        </p>
-
                     </div>
-
                 </div>
-
 
                 <!-- Completed Chores -->
                 <div class="card shadow-sm chore-card">
@@ -343,7 +363,28 @@
             }
         }
 
+        async function loadSpendablePoints() {
+            try {
+                const response = await fetch('/pet');
+
+                if (!response.ok) {
+                    throw new Error("Could not load spendable points");
+                }
+
+                const data = await response.json();
+
+                document.getElementById("spendablePoints").textContent =
+                    data.balance;
+
+            } catch (error) {
+                console.error("Error loading spendable points:", error);
+
+                document.getElementById("spendablePoints").textContent = "—";
+            }
+        }
+
         loadPoints();
+        loadSpendablePoints();
     </script>
 
 </body>

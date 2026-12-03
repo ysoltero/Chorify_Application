@@ -14,9 +14,7 @@ describe('API Integration Tests: /register', () => {
   });
 
   // Close the DB pool after all tests finish so Mocha exits cleanly
-  after(async () => {
-    await db.$pool.end();
-  });
+
 
   // 1. Positive Test Case
   it('Positive: should successfully register a new user with valid credentials', (done) => {

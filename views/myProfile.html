@@ -55,6 +55,7 @@ body {
 }
 </style>
 
+<link rel="stylesheet" href="/css/pet.css">
 </head>
 <body>
     <div class="app-layout">
@@ -184,5 +185,51 @@ async function loadProfile() {
 loadProfile();
 </script>
 
+
+<div class="container mt-4 mb-5">
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+                <h4>My Chore Pet</h4>
+                <span class="pet-wallet">
+                    <span id="petBalance">0</span> spendable points
+                </span>
+            </div>
+
+            <p class="text-muted">
+                Complete chores to earn points and customize your pet!
+            </p>
+
+            <div class="pet-preview">
+                <div class="pet-stage">
+                    <img
+                        src="/MilestoneSubmissions/wireframes/Mascot.png"
+                        class="pet-base"
+                        alt="My chore pet"
+                    >
+                    <div id="profileAccessories"></div>
+                </div>
+            </div>
+
+            <div id="petMessage" class="mt-3" role="status"></div>
+
+            <h5 class="mt-4">My Inventory</h5>
+            <div id="petInventory" class="pet-shop-grid"></div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h4>Point Shop</h4>
+            <p class="text-muted">
+                Spend your earned points on accessories for your chore pet.
+                Purchases do not affect your leaderboard score.
+            </p>
+            <div id="petShop" class="pet-shop-grid"></div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/pet.js"></script>
 </body>
 </html>
